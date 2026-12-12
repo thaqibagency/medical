@@ -131,7 +131,7 @@ tbody tr:last-child td{border-bottom:0;font-weight:800;color:#fff}
 footer{background:#03040F;color:var(--mut);font-size:14px;padding:22px 0;text-align:center}
 footer b{font-family:Montserrat;color:#fff;letter-spacing:.08em}
 .flogo{height:14px;width:auto;vertical-align:-2px;opacity:.9}
-@media(max-width:700px){.hero{background:linear-gradient(180deg,rgba(6,9,32,.75) 0,rgba(6,9,32,0) 16%),linear-gradient(0deg,#060920 0,#060920 42%,rgba(6,9,32,.7) 56%,rgba(6,9,32,0) 72%),url(hero-m.jpg) center top/100% auto no-repeat,#060920}.hc{padding-top:min(78vw,380px)}.hero{min-height:auto!important}.hc{padding-bottom:44px!important}.ecg{position:relative!important;inset:auto!important;display:block;height:44px!important;margin:-10px 0 14px}.hov{opacity:.75!important;width:50%!important;right:-8%!important;top:62px!important}.stand{display:none}.beamw{opacity:1;filter:blur(16px)}.beam{clip-path:polygon(78% 9%,84% 17%,62% 40%,14% 40%,22% 12%)!important;background:radial-gradient(30% 22% at 46% 22%,rgba(255,232,195,.42),transparent 75%),radial-gradient(60% 55% at 80% 13%,rgba(255,240,210,.58),rgba(255,226,180,.16) 50%,transparent 85%)!important}.cta{background:linear-gradient(0deg,rgba(5,7,25,.98) 0,rgba(5,7,25,.8) 60%,rgba(5,7,25,.3)),url(phone.jpg) 20% center/cover;padding-top:220px}}
+@media(max-width:700px){.hero{background:linear-gradient(180deg,rgba(6,9,32,.75) 0,rgba(6,9,32,0) 16%),linear-gradient(0deg,#060920 0,#060920 42%,rgba(6,9,32,.7) 56%,rgba(6,9,32,0) 72%),url(hero-m.jpg) center top/100% auto no-repeat,#060920}.hc{padding-top:min(78vw,380px)}.hero{min-height:auto!important}.hc{padding-bottom:44px!important}.ecg{position:relative!important;inset:auto!important;display:block;height:44px!important;margin:-10px 0 14px}.hov{opacity:.75!important;width:50%!important;right:-8%!important;top:62px!important;-webkit-mask-image:radial-gradient(34% 38% at 36% 40%,#000 25%,rgba(0,0,0,.45) 60%,transparent 100%)!important;mask-image:radial-gradient(34% 38% at 36% 40%,#000 25%,rgba(0,0,0,.45) 60%,transparent 100%)!important}.stand{display:none}.beamw{opacity:1;filter:blur(18px)}.beam{clip-path:polygon(78% 9%,84% 17%,62% 40%,14% 40%,22% 12%)!important;background:radial-gradient(30% 22% at 46% 22%,rgba(255,232,195,.42),transparent 75%),radial-gradient(60% 55% at 80% 13%,rgba(255,240,210,.58),rgba(255,226,180,.16) 50%,transparent 85%)!important}.cta{background:linear-gradient(0deg,rgba(5,7,25,.98) 0,rgba(5,7,25,.8) 60%,rgba(5,7,25,.3)),url(phone.jpg) 20% center/cover;padding-top:220px}}
 
 .gf{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#364AFF33,transparent);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--ice)}
 .gf+.gf{margin-top:8px}.ps{font-size:14.5px}
@@ -324,19 +324,9 @@ document.getElementById("wl").innerHTML=W.map(w=>`<li>${ic(w[0])}<div><h3>${w[1]
 function t(){try{if(v.readyState>=2){x.drawImage(v,320,60,300,300,0,0,8,8);var d=x.getImageData(0,0,8,8).data,s=0;for(var i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];var l=s/(64*765);b.style.opacity=Math.min(1,Math.max(0,(l-.08)*2.4)).toFixed(2)}}catch(e){b.style.opacity=.6}requestAnimationFrame(t)}requestAnimationFrame(t)})();
 </script>
 <script>
-document.querySelectorAll('.wk').forEach(function(f){var v=f.querySelector('video');f.querySelector('.snd').addEventListener('click',function(){var on=v.muted;document.querySelectorAll('.wk').forEach(function(o){o.querySelector('video').muted=true;o.classList.remove('live')});if(on){window.thqMusicPause&&thqMusicPause();v.muted=false;v.currentTime=0;v.play();f.classList.add('live')}})});
+document.querySelectorAll('.wk').forEach(function(f){var v=f.querySelector('video');f.querySelector('.snd').addEventListener('click',function(){var on=v.muted;document.querySelectorAll('.wk').forEach(function(o){o.querySelector('video').muted=true;o.classList.remove('live')});if(on){v.muted=false;v.currentTime=0;v.play();f.classList.add('live')}})});
 </script>
-<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
-<script>
-(function(){var a=document.getElementById('bgm'),T=.35,fi,ev=['pointerdown','touchstart','touchend','click','keydown'];
-function fade(to,cb){clearInterval(fi);fi=setInterval(function(){var d=to-a.volume;if(Math.abs(d)<.03){a.volume=to;clearInterval(fi);cb&&cb();return}a.volume=Math.max(0,Math.min(1,a.volume+(d>0?.03:-.05)))},60)}
-function play(){a.volume=0;var p=a.play();if(p&&p.then)p.then(function(){fade(T);clean()}).catch(function(){});else{fade(T);clean()}}
-function clean(){ev.forEach(function(t){document.removeEventListener(t,first,true)})}
-function first(e){if(e.target.closest&&e.target.closest('.snd')){clean();return}if(a.paused)play()}
-window.thqMusicPause=function(){clean();if(!a.paused)fade(0,function(){a.pause()})};
-ev.forEach(function(t){document.addEventListener(t,first,true)});
-play();
-})();
-</script>
+
+
 </body>
 </html>
