@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>ثاقب | باقات التسويق الطبي</title>
 <meta name="description" content="باقات شهرية متكاملة للأطباء والمراكز الطبية: تخطيط، كتابة، تصوير ونشر.">
 <meta property="og:title" content="ثاقب | باقات التسويق الطبي">
@@ -44,11 +45,12 @@ a{color:inherit}
 .tag svg{width:34px;height:14px;fill:none;stroke:var(--ice);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(143,200,255,.9))}
 .hin{flex:1;display:flex;align-items:center}
 .hc{max-width:600px;padding:20px 0 120px}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--ice);font-weight:700}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#DCEBFF;font-weight:700}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:#5CF2C1;box-shadow:0 0 12px #5CF2C1}
 h1{font-size:clamp(34px,5.4vw,58px);line-height:1.12;margin:12px 0 16px;font-weight:900}
-h1 em{font-style:normal;background:linear-gradient(90deg,#AFDEFA,#8FA0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hc p{color:#C9D2F5;font-size:18px;margin:0 0 24px;max-width:52ch}
+/* لون ثابت بدل التدرّج: الوضع الداكن الإجباري في متصفحات الموبايل بيغمّق التدرّجات */
+h1 em{font-style:normal;color:#DCEBFF;text-shadow:0 0 22px rgba(91,130,255,.75)}
+.hc p{color:#E6ECFF;font-size:18px;margin:0 0 24px;max-width:52ch}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font:600 16px "Readex Pro";text-decoration:none;border:1px solid transparent;cursor:pointer}
 .btn.p{background:linear-gradient(90deg,#364AFF,#5B6CFF);color:#fff;box-shadow:0 10px 30px #364AFF55}
@@ -119,7 +121,7 @@ tbody tr:last-child td{border-bottom:0;font-weight:800;color:#fff}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
 .st{counter-increment:s;position:relative}
-.st::before{content:counter(s);font:800 42px/1 Montserrat;background:linear-gradient(180deg,#DCEBFF,#8FA0FF);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(54,74,255,.55));display:block;margin-bottom:8px}
+.st::before{content:counter(s);font:800 42px/1 Montserrat;color:#DCEBFF;filter:drop-shadow(0 0 10px rgba(54,74,255,.55));display:block;margin-bottom:8px}
 /* why */
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
 @media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
